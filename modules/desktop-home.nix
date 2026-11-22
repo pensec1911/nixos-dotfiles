@@ -35,9 +35,6 @@ in
     inactiveInterval = 10;
   };
 
-  # OpenSnitch popup/tray UI (the daemon is enabled in desktop.nix)
-  services.opensnitch-ui.enable = true;
-
   # warm screen colours all day (same temperature day and night = always on)
   services.gammastep = {
     enable = true;
@@ -139,5 +136,25 @@ in
     enable = true;
     platformTheme.name = "adwaita";
     style.name = "adwaita-dark";
+  };
+
+  # touchpad gestures: 4-finger swipe left/right = next/previous dwm tag
+  # (sends the Super+Ctrl+Right/Left shiftview binding); needs the user in
+  # the "input" group (configuration.nix)
+  xdg.configFile."libinput-gestures.conf".text = ''
+    gesture swipe left  4 ${pkgs.xdotool}/bin/xdotool key super+ctrl+Right
+    gesture swipe right 4 ${pkgs.xdotool}/bin/xdotool key super+ctrl+Left
+  '';
+  systemd.user.services.libinput-gestures = {
+    Unit = {
+      Description = "Touchpad gestures (libinput-gestures)";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.libinput-gestures}/bin/libinput-gestures";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
   };
 }

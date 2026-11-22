@@ -72,6 +72,24 @@ static const int refreshrate = 120;  /* refresh rate (per second) for client mov
 #define FORCE_VSPLIT 1  /* nrowgrid layout: force two clients to always split vertically */
 #include "vanitygaps.c"
 
+/* shiftview: view the next (+1) / previous (-1) tag, wrapping around;
+ * used by Super+Ctrl+Left/Right and the 4-finger touchpad swipes */
+static void
+shiftview(const Arg *arg)
+{
+	Arg a;
+	unsigned int cur = selmon->tagset[selmon->seltags] & TAGMASK;
+
+	if (!cur)
+		return;
+	if (arg->i > 0)
+		a.ui = (cur << arg->i) | (cur >> (LENGTH(tags) - arg->i));
+	else
+		a.ui = (cur >> -arg->i) | (cur << (LENGTH(tags) + arg->i));
+	a.ui &= TAGMASK;
+	view(&a);
+}
+
 static const Layout layouts[] = {
 	/* symbol     arrange function */
 	{ "[]=",      tile },    /* first entry is default */
@@ -163,6 +181,8 @@ static const Key keys[] = {
 	{ MODKEY|Mod1Mask,              XK_0,      togglegaps,     {0} },
 	{ MODKEY|Mod1Mask|ShiftMask,    XK_0,      defaultgaps,    {0} },
 	{ MODKEY,                       XK_Tab,    view,           {0} },
+	{ MODKEY|ControlMask,           XK_Left,   shiftview,      {.i = -1 } },
+	{ MODKEY|ControlMask,           XK_Right,  shiftview,      {.i = +1 } },
 	{ MODKEY|ShiftMask,             XK_c,      killclient,     {0} },
 	{ MODKEY,                       XK_t,      setlayout,      {.v = &layouts[0]} },
 	{ MODKEY,                       XK_f,      setlayout,      {.v = &layouts[1]} },

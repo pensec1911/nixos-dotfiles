@@ -40,16 +40,6 @@
     config.common.default = "gtk";
   };
 
-  # OpenSnitch: per-application outbound firewall. The UI (started in
-  # desktop-home.nix) pops up for each new connection; rules are kept in
-  # /var/lib/opensnitch/rules.
-  services.opensnitch = {
-    enable = true;
-    # the eBPF monitor is a kernel module that does not build against
-    # linuxPackages_latest (7.x) yet; "proc" works on any kernel
-    settings.ProcMonitorMethod = "proc";
-  };
-
   environment.systemPackages = with pkgs; [
     networkmanagerapplet # nm-applet + nm-connection-editor
     wireplumber          # wpctl for volume keys
