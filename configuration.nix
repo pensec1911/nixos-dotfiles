@@ -12,6 +12,7 @@
       ./modules/desktop.nix
       ./modules/statusbar.nix
       ./modules/laptop.nix
+      ./modules/tailscale.nix
     ];
 
   # Bootloader.
