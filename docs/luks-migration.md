@@ -30,7 +30,7 @@ resize2fs /dev/nvme0n1p1 100G          # vorübergehend; 46G sind belegt
 
 parted /dev/nvme0n1 -- resizepart 1 120000MiB   # Rückfrage mit "Yes" bestätigen
 parted /dev/nvme0n1 -- mkpart primary ext4 120000MiB 100%
-parted /dev/nvme0n1 print              # p1 ~120G, p2 ~2G
+parted /dev/nvme0n1 print              # p1 ~120G, p2 ~2G (Disk = 122104 MiB)
 ```
 
 ## 3. Verschlüsseln (dauert ca. 10 bis 30 Minuten)
@@ -70,10 +70,17 @@ In `/mnt/home/user/nixos-dotfiles/configuration.nix` bei `imports` diese Zeile e
 ```
 
 ```sh
+nmtui                                  # WLAN verbinden (Flake-Inputs/Substitutes)
+export NIX_CONFIG="experimental-features = nix-command flakes"
 cd /mnt/home/user/nixos-dotfiles
+# Repo gehört user (uid 1000), wir sind root -> sonst "not owned by current user"
+git config --global --add safe.directory /mnt/home/user/nixos-dotfiles
 git add modules/encryption.nix         # Flakes sehen nur Dateien, die git kennt
 nixos-install --root /mnt --flake .#nix --no-root-passwd
 ```
+
+Falls `git` auf dem Live-USB fehlt: `nix-shell -p git` und darin weitermachen.
+Nach dem ersten Boot die Änderung an `configuration.nix` committen.
 
 Dabei werden das initrd mit der Passwortabfrage gebaut und GRUB neu in den MBR geschrieben.
 
