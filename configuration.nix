@@ -13,6 +13,7 @@
       ./modules/statusbar.nix
       ./modules/laptop.nix
       ./modules/tailscale.nix
+      ./modules/encryption.nix
     ];
 
   # Bootloader.

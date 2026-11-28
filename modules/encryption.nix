@@ -11,6 +11,12 @@
 {
   boot.initrd.availableKernelModules = [ "aesni_intel" "cryptd" ];
 
+  # Libreboot/coreboot hands over no framebuffer the kernel can use, so
+  # without the GPU driver in the initrd the screen stays frozen on the
+  # GRUB image and the LUKS prompt is invisible. Loading i915 early (KMS)
+  # brings up the console before the password prompt.
+  boot.initrd.kernelModules = [ "i915" ];
+
   # Password prompt in the initrd
   boot.initrd.luks.devices.cryptroot = {
     device = "/dev/disk/by-label/cryptroot";
