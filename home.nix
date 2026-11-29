@@ -22,6 +22,7 @@ in
     ./modules/git.nix
     ./modules/bash.nix
     ./modules/dev.nix
+    ./modules/latex.nix
     ./modules/claude-code.nix
     ./modules/desktop-home.nix
     ./modules/cli.nix
