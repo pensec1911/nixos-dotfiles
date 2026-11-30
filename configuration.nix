@@ -43,6 +43,9 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  # NixOS default is WARN, which hides why an activation failed
+  # (e.g. "ssid-not-found", "no-secrets", "supplicant-failed")
+  networking.networkmanager.logLevel = "INFO";
   networking.networkmanager.ensureProfiles = {
     profiles = {
       eno0-mgmt = {
