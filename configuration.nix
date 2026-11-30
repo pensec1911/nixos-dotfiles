@@ -55,7 +55,12 @@
           method = "manual";
           addresses = "192.168.10.50/24";
           gateway = "192.168.10.1";
-          routes = "192.168.20.0/24,192.168.10.1,100 192.168.30.0/24,192.168.10.1,100 192.168.40.0/24,192.168.10.1,100 192.168.50.0/24,192.168.10.1,100";
+          # keyfile format: one routeN key per route ("dest,gateway,metric");
+          # a space-separated list in a single key is rejected by NetworkManager
+          route1 = "192.168.20.0/24,192.168.10.1,100";
+          route2 = "192.168.30.0/24,192.168.10.1,100";
+          route3 = "192.168.40.0/24,192.168.10.1,100";
+          route4 = "192.168.50.0/24,192.168.10.1,100";
           dns = "192.168.10.1";
         };
         ipv6 = {
