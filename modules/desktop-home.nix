@@ -58,6 +58,7 @@ in
     thunderbird
     playerctl
     qbittorrent
+    nextcloud-client # Nextcloud desktop sync client (manual start via dmenu)
   ];
 
   # qBittorrent: finished downloads in ~/Downloads/torrents, unfinished ones
