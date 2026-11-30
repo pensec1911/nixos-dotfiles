@@ -175,6 +175,10 @@
 
     mullvad-browser
 
+    # eduroam via DFN easyroam: log in with the university account, the app
+    # writes the WiFi profile into NetworkManager (unfree, needs the keyring)
+    easyroam-connect-desktop
+
     btop
     slstatus
     nvd
