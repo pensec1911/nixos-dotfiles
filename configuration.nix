@@ -175,9 +175,13 @@
 
     mullvad-browser
 
-    # eduroam via DFN easyroam: log in with the university account, the app
-    # writes the WiFi profile into NetworkManager (unfree, needs the keyring)
-    easyroam-connect-desktop
+    # eduroam via DFN easyroam: download the PKCS12 from easyroam.de, then
+    # `easyroam-connect file.p12` writes the NetworkManager profile
+    (writeShellApplication {
+      name = "easyroam-connect";
+      runtimeInputs = [ openssl networkmanager gawk gnugrep coreutils ];
+      text = builtins.readFile ./scripts/easyroam-connect.sh;
+    })
 
     btop
     slstatus

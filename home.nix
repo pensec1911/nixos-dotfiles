@@ -77,7 +77,7 @@ in
     initExtra = ''
       # Keyring: ly's PAM unlocks it at login, but without a DE nothing ties
       # the daemon to the session bus. Hand it the session env and attach to
-      # the PAM-started daemon, so nm-applet (easyroam key password), Proton
+      # the PAM-started daemon, so nm-applet, Proton
       # etc. find their secrets instead of prompting.
       ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS
       eval "$(${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --start --components=secrets)"
