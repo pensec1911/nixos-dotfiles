@@ -17,6 +17,14 @@
     noto-fonts-cjk-sans
   ];
 
+  # Baloo file indexing off (no Dolphin/KRunner file-content search needed;
+  # saves CPU/disk at login). System-wide default, ~/.config/baloofilerc can
+  # still override it.
+  environment.etc."xdg/baloofilerc".text = ''
+    [Basic Settings]
+    Indexing-Enabled=false
+  '';
+
   environment.systemPackages = with pkgs; [
     wireplumber          # wpctl (volume from the shell)
     libnotify            # notify-send
