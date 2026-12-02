@@ -18,7 +18,7 @@ in
 {
   imports = [
     ./modules/neovim.nix
-    ./modules/suckless.nix
+    # ./modules/suckless.nix   # st/dmenu/tabbed, disabled in favour of KDE
     ./modules/git.nix
     ./modules/bash.nix
     ./modules/dev.nix
@@ -72,20 +72,21 @@ in
     fi
   '';
 
-  xsession = {
-    enable = true;
-    initExtra = ''
-      # Keyring: ly's PAM unlocks it at login, but without a DE nothing ties
-      # the daemon to the session bus. Hand it the session env and attach to
-      # the PAM-started daemon, so nm-applet, Proton
-      # etc. find their secrets instead of prompting.
-      ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS
-      eval "$(${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --start --components=secrets)"
-      export SSH_AUTH_SOCK
+  # dwm session start (~/.xsession), not needed with Plasma/SDDM
+  # xsession = {
+  #   enable = true;
+  #   initExtra = ''
+  #     # Keyring: ly's PAM unlocks it at login, but without a DE nothing ties
+  #     # the daemon to the session bus. Hand it the session env and attach to
+  #     # the PAM-started daemon, so nm-applet, Proton
+  #     # etc. find their secrets instead of prompting.
+  #     ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS
+  #     eval "$(${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --start --components=secrets)"
+  #     export SSH_AUTH_SOCK
 
-      ${pkgs.slstatus}/bin/slstatus &   # overlay with our config.h, see configuration.nix
-    '';
-  };
+  #     ${pkgs.slstatus}/bin/slstatus &   # overlay with our config.h, see configuration.nix
+  #   '';
+  # };
 
   xdg.configFile = builtins.mapAttrs 
     (name: subpath: {

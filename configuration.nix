@@ -10,7 +10,7 @@
       ./hardware-configuration.nix
       ./modules/virt.nix
       ./modules/desktop.nix
-      ./modules/statusbar.nix
+      # ./modules/statusbar.nix   # dwm/slstatus bar scripts (suckless, disabled)
       ./modules/laptop.nix
       ./modules/tailscale.nix
       ./modules/encryption.nix
@@ -119,36 +119,46 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   
-  services.displayManager.ly.enable = true;
+  # KDE Plasma 6 (Wayland by default; "Plasma (X11)" is selectable in SDDM)
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+  services.desktopManager.plasma6.enable = true;
 
+  # X server stays on for SDDM / the Plasma X11 session and the xkb layout
+  # above; key repeat on Wayland is set in System Settings > Keyboard.
   services.xserver = {
     enable = true;
     autoRepeatDelay = 200;
     autoRepeatInterval = 35;
-    windowManager.dwm = {
-      enable = true;
-      package = pkgs.dwm.overrideAttrs (old: {
-        src = ./config/dwm;
-        # swallow patch needs the X-Resource extension (xcb-res) for window PIDs
-        buildInputs = old.buildInputs ++ [ pkgs.libxcb ];
-      });
-    };
   };
 
-  # slstatus with our config.h, defined once here; home-manager uses the same
-  # pkgs (useGlobalPkgs), so home.nix starts exactly this build.
-  nixpkgs.overlays = [
-    (final: prev: {
-      slstatus = prev.slstatus.override {
-        conf = builtins.readFile ./config/slstatus/config.h;
-      };
-    })
-  ];
+  # --- suckless (dwm/ly), disabled in favour of KDE ---------------------
+  # services.displayManager.ly.enable = true;
+  # services.xserver.windowManager.dwm = {
+  #   enable = true;
+  #   package = pkgs.dwm.overrideAttrs (old: {
+  #     src = ./config/dwm;
+  #     # swallow patch needs the X-Resource extension (xcb-res) for window PIDs
+  #     buildInputs = old.buildInputs ++ [ pkgs.libxcb ];
+  #   });
+  # };
+  #
+  # # slstatus with our config.h, defined once here; home-manager uses the same
+  # # pkgs (useGlobalPkgs), so home.nix starts exactly this build.
+  # nixpkgs.overlays = [
+  #   (final: prev: {
+  #     slstatus = prev.slstatus.override {
+  #       conf = builtins.readFile ./config/slstatus/config.h;
+  #     };
+  #   })
+  # ];
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
 
-  programs.thunar.enable = true;
+  # programs.thunar.enable = true;   # Dolphin (Plasma) replaces it
 
   environment.systemPackages = (with pkgs; [
     
@@ -159,7 +169,7 @@
     wget
     curl
     git
-    st
+    # st          # suckless terminal, Konsole replaces it
 
     obsidian
 
@@ -184,7 +194,7 @@
     })
 
     btop
-    slstatus
+    # slstatus    # suckless
     nvd
   ]); 
 #  ++ 
