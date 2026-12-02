@@ -17,6 +17,8 @@
 
     # Java (LSP for neovim)
     jdt-language-server
+    # Java IDE (unified IntelliJ; free core features, Ultimate with student license)
+    jetbrains.idea
   ];
 
   # Java (DHBW): JDK 21 LTS, also sets JAVA_HOME
