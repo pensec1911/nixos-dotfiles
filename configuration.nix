@@ -175,6 +175,7 @@
 
     keepassxc
 
+    librewolf
     firefox
 
     pkgs-unstable.proton-vpn

@@ -25,6 +25,9 @@
     Indexing-Enabled=false
   '';
 
+  # KDE Connect (phone <-> laptop); also opens TCP/UDP 1714-1764 in the firewall
+  programs.kdeconnect.enable = true;
+
   environment.systemPackages = with pkgs; [
     wireplumber          # wpctl (volume from the shell)
     libnotify            # notify-send
