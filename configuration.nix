@@ -32,6 +32,7 @@
     pulse.enable = true;
     jack.enable = true;
   };
+  hardware.bluetooth.enable = true;
 #  services.blueman.enable = true;
 
   networking.hostName = "nix"; # Define your hostname.
@@ -166,6 +167,7 @@
 
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
    
+    gnupg
     wget
     curl
     git
@@ -233,10 +235,12 @@
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
+  # gpg-agent with a Qt passphrase dialog (needed for key generation and
+  # signing git commits, also from IDEs)
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-qt;
+  };
 
   # List services that you want to enable:
 

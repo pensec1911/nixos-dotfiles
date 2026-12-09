@@ -27,6 +27,17 @@
     package = pkgs.jdk21;
   };
 
+  # IntelliJ: XWayland instead of native Wayland (laggy here), and no embedded
+  # browser (cef_server crashes in a loop; costs the Markdown preview).
+  # The path contains the IDE version: adjust it after a major IDEA update.
+  xdg.configFile."JetBrains/IntelliJIdea2026.2/idea64.vmoptions" = {
+    force = true;   # replace the hand-written file
+    text = ''
+      -Dawt.toolkit.name=XToolkit
+      -Dide.browser.jcef.enabled=false
+    '';
+  };
+
   # VSCodium: VS Code without MS telemetry, for showing code / pairing
   programs.vscode = {
     enable = true;
