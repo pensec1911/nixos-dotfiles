@@ -24,6 +24,7 @@
     {
       devShells.${system} = {
         suckless = import ./shells/suckless.nix shellArgs;
+        webeng = import ./shells/webeng.nix shellArgs;
       };
 
       nixosConfigurations.nix = nixpkgs.lib.nixosSystem {
